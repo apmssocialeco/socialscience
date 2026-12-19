@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Model School</title>
+<style>
+:root{
+  --c:#0f294a;--c2:#1d4ed8;--acc:#d97706;--gold:#f59e0b;
+  --bg:#eef2f7;--cd:#ffffff;--tx:#0f172a;--mu:#475569;--bd:#cbd5e1;
+  --hero-bg:linear-gradient(135deg,#09192f 0%,#0f294a 45%,#1e3a8a 100%);
+  --shadow:0 12px 28px rgba(15,23,42,.10),0 4px 10px rgba(15,23,42,.06);
+}
+body.dark{
+  --bg:#090e1a;--cd:#111827;--tx:#f1f5f9;--mu:#94a3b8;--bd:#1e293b;
+  --shadow:0 16px 34px rgba(0,0,0,.48),0 4px 12px rgba(0,0,0,.3);
+}
+/* Official & 3D Animated Themes */
+body[data-theme="official"]{--c:#0f294a;--c2:#1e40af;--acc:#d97706;--hero-bg:linear-gradient(-45deg,#09192f,#0f294a,#1e3a8a,#1d4ed8)}
+body[data-theme="saffron"]{--c:#9a3412;--c2:#ea580c;--acc:#15803d;--hero-bg:linear-gradient(-45deg,#7c2d12,#c2410c,#ea580c,#166534)}
+body[data-theme="emerald"]{--c:#064e3b;--c2:#059669;--acc:#d97706;--hero-bg:linear-gradient(-45deg,#022c22,#065f46,#059669,#b45309)}
+body[data-theme="royal"]{--c:#312e81;--c2:#6d28d9;--acc:#db2777;--hero-bg:linear-gradient(-45deg,#1e1b4b,#4338ca,#6d28d9,#be185d)}
+body[data-theme="ocean"]{--c:#0c4a6e;--c2:#0284c7;--acc:#0d9488;--hero-bg:linear-gradient(-45deg,#082f49,#0369a1,#0284c7,#0f766e)}
+body[data-theme="maroon"]{--c:#7f1d1d;--c2:#b91c1c;--acc:#d97706;--hero-bg:linear-gradient(-45deg,#450a0a,#991b1b,#b91c1c,#b45309)}
+
+/* Transparent Glass Mode when Background Image is Uploaded */
+body.has-bg{
+  background-color:#090e1a;background-size:cover;background-position:center;background-attachment:fixed;
+  --cd:rgba(255,255,255,0.84);--tx:#0f172a;--mu:#334155;--bd:rgba(255,255,255,0.55);
+}
+body.has-bg.dark{
+  --cd:rgba(15,23,42,0.82);--tx:#f8fafc;--mu:#cbd5e1;--bd:rgba(255,255,255,0.2);
+}
+body.has-bg .box3d,body.has-bg .open-view,body.has-bg .ban,body.has-bg .tb{
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background-color:var(--bg);color:var(--tx);line-height:1.5;overflow-x:hidden}
+
+/* Official Top Notice Ticker */
+.tick{background:linear-gradient(90deg,#f59e0b,#fbbf24,#f59e0b);color:#111827;overflow:hidden;white-space:nowrap;font-size:13.5px;padding:6px 0;font-weight:700;border-bottom:2px solid #b45309}
+.tick span{display:inline-block;padding-left:100%;animation:t 34s linear infinite}
+@keyframes t{to{transform:translateX(-100%)}}
+
+/* Official 3D Header with Left & Right Admin Photos */
+.hero{
+  background:var(--hero-bg);background-size:300% 300%;animation:gradShift 12s ease infinite;
+  color:#fff;padding:24px 16px 26px;position:relative;overflow:hidden;
+  border-bottom:4px solid var(--gold);box-shadow:0 10px 28px rgba(0,0,0,.22)
+}
+@keyframes gradShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 18% 25%,rgba(255,255,255,.14),transparent 45%),
+             radial-gradient(circle at 82% 75%,rgba(245,158,11,.14),transparent 45%);
+  pointer-events:none
+}
+.hero-inner{
+  max-width:1100px;margin:0 auto;display:flex;align-items:center;
+  justify-content:space-between;gap:16px;position:relative;z-index:1
+}
+.hero-side{
+  display:flex;flex-direction:column;align-items:center;gap:6px;min-width:94px
+}
+.photo-frame{
+  width:84px;height:84px;border-radius:50%;padding:3px;
+  background:linear-gradient(135deg,#fbbf24,#ffffff,#d97706);
+  box-shadow:0 10px 24px rgba(0,0,0,.38);
+  animation:float3d 5s ease-in-out infinite;display:grid;place-items:center
+}
+.hero-side.right .photo-frame{animation-delay:1.8s}
+.photo-frame img{
+  width:100%;height:100%;border-radius:50%;object-fit:cover;background:#fff;display:block
+}
+.photo-placeholder{
+  width:100%;height:100%;border-radius:50%;background:rgba(255,255,255,.14);
+  display:grid;place-items:center;font-size:28px;color:#fff
+}
+@keyframes float3d{0%,100%{transform:translateY(0) rotateY(0deg)}50%{transform:translateY(-5px) rotateY(12deg)}}
+
+.hero-mid{flex:1;text-align:center;min-width:0}
+.gov-badge{
+  display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(251,191,36,.55);
+  color:#fde68a;font-size:11.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;
+  padding:3px 12px;border-radius:99px;margin-bottom:7px
+}
+.hero-mid h1{
+  margin:0;font-size:clamp(21px,4.5vw,36px);font-weight:800;letter-spacing:.4px;
+  text-shadow:0 3px 14px rgba(0,0,0,.35)
+}
+.hero-mid p{margin:6px 0 0;opacity:.92;font-size:clamp(13px,2.4vw,15.5px);color:#e2e8f0}
+
+/* Sticky Search & Quick Nav */
+.st{position:sticky;top:0;z-index:8;box-shadow:0 4px 14px rgba(0,0,0,.14)}
+.tb{background:var(--cd);padding:8px 12px;display:flex;gap:7px;align-items:center;border-bottom:1px solid var(--bd)}
+.tb input{flex:1;min-width:80px;margin:0}
+nav{
+  background:linear-gradient(90deg,var(--c),var(--c2));
+  display:flex;gap:6px;overflow-x:auto;padding:7px 12px;-webkit-overflow-scrolling:touch
+}
+nav button.nv{
+  color:#fff;font-size:13px;font-weight:600;padding:5px 12px;border-radius:16px;
+  white-space:nowrap;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.22);
+  margin:0;cursor:pointer
+}
+nav button.nv:hover,nav button.nv.active{background:#fbbf24;color:#111827;border-color:#fbbf24}
+
+main{max-width:1100px;margin:0 auto;padding:18px 12px 115px;perspective:1300px}
+
+.ban{
+  background:var(--cd);border-left:5px solid var(--gold);border-radius:12px;
+  padding:11px 15px;margin-bottom:14px;font-size:14px;box-shadow:var(--shadow)
+}
+
+/* Official 3D Modular Boxes */
+.box-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));
+  gap:18px;margin-top:8px
+}
+.box3d{
+  --bx1:var(--c);--bx2:var(--c2);
+  background:var(--cd);border:1.5px solid var(--bd);border-radius:18px;
+  padding:22px 16px;text-align:center;cursor:pointer;position:relative;overflow:hidden;
+  box-shadow:var(--shadow);transform-style:preserve-3d;
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s;
+  animation:boxEnter .45s ease both
+}
+.box3d::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:5px;
+  background:linear-gradient(90deg,var(--bx1),var(--bx2),var(--gold));
+  background-size:200% 200%;animation:gradShift 6s ease infinite
+}
+.box3d:nth-child(4n+1){--bx1:#0f294a;--bx2:#2563eb}
+.box3d:nth-child(4n+2){--bx1:#b45309;--bx2:#f59e0b}
+.box3d:nth-child(4n+3){--bx1:#065f46;--bx2:#10b981}
+.box3d:nth-child(4n+4){--bx1:#4338ca;--bx2:#7c3aed}
+
+@keyframes boxEnter{from{opacity:0;transform:translateY(16px) rotateX(8deg)}to{opacity:1;transform:none}}
+.box3d:hover{
+  transform:translateY(-8px) rotateX(6deg) rotateY(-4deg) scale(1.02);
+  border-color:var(--gold);
+  box-shadow:0 22px 38px rgba(15,23,42,.18),0 0 18px rgba(245,158,11,.24)
+}
+.box3d .ico{
+  width:58px;height:58px;margin:0 auto 12px;border-radius:16px;
+  display:grid;place-items:center;font-size:28px;color:#fff;
+  background:linear-gradient(135deg,var(--bx1),var(--bx2));
+  box-shadow:0 8px 18px rgba(15,23,42,.22);border:1px solid rgba(255,255,255,.25);
+  transition:transform .3s ease
+}
+.box3d:hover .ico{transform:translateZ(18px) scale(1.1) rotate(-4deg)}
+.box3d .btitle{font-weight:700;font-size:16px;color:var(--tx);margin-bottom:4px}
+.box3d .bsub{font-size:12.5px;color:var(--mu)}
+.box3d .bcount{
+  display:inline-block;margin-top:10px;font-size:12px;font-weight:700;
+  padding:3px 11px;border-radius:99px;background:var(--bg);color:var(--c);border:1px solid var(--bd)
+}
+.box3d .bdel{
+  position:absolute;top:10px;right:10px;background:#dc2626;color:#fff;
+  border:0;border-radius:50%;width:24px;height:24px;padding:0;font-size:12px;
+  line-height:24px;text-align:center;z-index:2
+}
+
+/* Opened Box View */
+.open-view{
+  background:var(--cd);border:1.5px solid var(--bd);border-radius:18px;
+  padding:20px;box-shadow:var(--shadow);animation:openPop .25s ease;position:relative;overflow:hidden
+}
+.open-view::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:5px;
+  background:linear-gradient(90deg,var(--c),var(--c2),var(--gold))
+}
+@keyframes openPop{from{opacity:0;transform:scale(.98) translateY(8px)}to{opacity:1;transform:none}}
+.open-top{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  flex-wrap:wrap;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--bd)
+}
+.open-top h2{margin:0;font-size:21px;color:var(--c)}
+
+.item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd);position:relative;padding-right:36px}
+.item:last-of-type{border-bottom:0}
+.bd{flex:1;min-width:0}
+.ph img{height:70px;width:70px;object-fit:cover;border-radius:10px;display:block;border:1px solid var(--bd)}
+.gi .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:14px}
+.gi .item{flex-direction:column;border:1px solid var(--bd);border-radius:12px;padding:10px;background:rgba(255,255,255,.12)}
+.gi .ph img{width:100%;height:145px}
+.chip{background:var(--bd);font-size:12px;padding:2px 9px;border-radius:10px;margin-left:6px;font-weight:600}
+.x{white-space:pre-line;color:var(--mu);font-size:14px;margin-top:4px}
+
+.btn,button{
+  font-size:13.5px;padding:8px 13px;border:0;border-radius:8px;
+  background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;cursor:pointer;text-decoration:none;
+  display:inline-block;margin:2px 0;transition:transform .15s,opacity .15s;font-weight:700
+}
+button:hover{opacity:.94;transform:translateY(-1px)}
+button.add{background:linear-gradient(135deg,#15803d,#059669);margin-top:10px}
+button.del{background:#dc2626;padding:3px 9px;position:absolute;top:10px;right:4px}
+button.g{background:#64748b}
+button.back{background:#1e293b}
+button.sm{padding:4px 9px;font-size:11.5px}
+input,select{font-size:15px;padding:8px 10px;border:1px solid #94a3b8;border-radius:8px;width:100%;margin-top:6px;background:#fff;color:#0f172a}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+iframe{width:100%;height:250px;border:0;border-radius:10px;margin-top:10px}
+.hide{display:none!important}
+.ed{outline:0}
+body.edit .ed{outline:1.5px dashed var(--c2);background:#fef9c3;color:#111827;padding:1px 5px;border-radius:4px;min-width:30px;display:inline-block}
+body.edit .ed.blk{display:block}
+body.edit .ed:empty:before{content:'type here...';color:#94a3b8}
+
+footer{text-align:center;color:var(--mu);font-size:13px;padding:18px 10px 115px}
+footer a{color:var(--c);cursor:pointer;text-decoration:underline;font-weight:700}
+#bar{
+  position:fixed;bottom:0;left:0;right:0;background:rgba(9,14,26,.96);backdrop-filter:blur(10px);
+  color:#fff;padding:8px 10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;z-index:15;
+  border-top:2px solid var(--gold)
+}
+#bar span{flex:1;min-width:160px;font-size:12.5px;font-weight:600;color:#fde68a}
+#md{position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:25;display:flex;align-items:center;justify-content:center;padding:14px}
+.mb{background:#fff;color:#0f172a;border-radius:14px;padding:18px;width:100%;max-width:430px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.mb p{font-size:13px;color:#475569;margin:8px 0 0}.mb a{cursor:pointer;text-decoration:underline}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.theme-swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.swatch{padding:10px 8px;border-radius:10px;color:#fff;font-size:12px;font-weight:700;text-align:center;cursor:pointer;border:2.5px solid transparent}
+.swatch.act{border-color:#0f172a;transform:scale(1.04)}
+.chk-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px;font-size:13px}
+.chk-grid label{display:flex;align-items:center;gap:6px;background:#f1f5f9;padding:6px 8px;border-radius:6px;cursor:pointer}
+.chk-grid input{width:auto;margin:0}
+@media(max-width:580px){
+  .photo-frame{width:62px;height:62px}
+  .hero-side{min-width:68px}
+}
+@media print{.st,#bar,.tick,footer,button{display:none!important}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Noto+Sans+Telugu:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* v2 look */
+body{font-family:'Noto Sans Telugu','Segoe UI',Arial,sans-serif;background-image:radial-gradient(rgba(15,41,74,.07) 1.2px,transparent 1.2px);background-size:22px 22px}
+body.dark{background-image:radial-gradient(rgba(255,255,255,.05) 1.2px,transparent 1.2px)}
+h1,h2,.btitle,.gov-badge,nav button.nv,.bcount{font-family:'Outfit','Noto Sans Telugu',sans-serif}
+.hero{padding:34px 16px 44px;border-radius:0 0 34px 34px;border-bottom:0;box-shadow:0 18px 40px rgba(9,25,47,.3)}
+.hero::after{content:"";position:absolute;width:280px;height:280px;right:-70px;top:-110px;border-radius:50%;border:38px solid rgba(251,191,36,.13);pointer-events:none}
+.hero-mid h1{font-weight:800;letter-spacing:-.3px}
+.photo-frame{width:96px;height:96px}
+.st{margin-top:-22px;padding:0 10px;box-shadow:none}
+.tb{border-radius:18px 18px 0 0;border:1px solid var(--bd);border-bottom:0;box-shadow:var(--shadow)}
+nav{border-radius:0 0 18px 18px;box-shadow:var(--shadow);padding:9px 12px}
+nav button.nv{border-radius:99px;font-weight:600}
+.box-grid{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
+.box3d{text-align:left;padding:18px 16px 16px;border-radius:22px;border:1px solid var(--bd);box-shadow:0 2px 0 var(--bx1),var(--shadow)}
+.box3d::before{display:none}
+.box3d::after{content:"→";position:absolute;right:14px;bottom:12px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;color:#fff;background:linear-gradient(135deg,var(--bx1),var(--bx2));transition:transform .25s}
+.box3d:hover{transform:translateY(-6px);box-shadow:0 2px 0 var(--bx1),0 20px 34px rgba(15,23,42,.18)}
+.box3d:hover::after{transform:translateX(4px)}
+.box3d .ico{margin:0 0 14px;width:54px;height:54px;border-radius:18px}
+.box3d .btitle{font-size:16px;line-height:1.25}
+.box3d .bcount{background:transparent;border:0;padding:0;margin-top:8px;color:var(--bx1);font-size:12.5px}
+.box3d:nth-child(8n+1){--bx1:#1d4ed8;--bx2:#38bdf8}.box3d:nth-child(8n+2){--bx1:#d97706;--bx2:#fbbf24}
+.box3d:nth-child(8n+3){--bx1:#059669;--bx2:#34d399}.box3d:nth-child(8n+4){--bx1:#7c3aed;--bx2:#c084fc}
+.box3d:nth-child(8n+5){--bx1:#e11d48;--bx2:#fb7185}.box3d:nth-child(8n+6){--bx1:#0d9488;--bx2:#5eead4}
+.box3d:nth-child(8n+7){--bx1:#ea580c;--bx2:#fdba74}.box3d:nth-child(8n+8){--bx1:#4338ca;--bx2:#818cf8}
+.open-view{border-radius:24px}
+.item{border-radius:12px}
+#bar{left:8px;right:8px;bottom:8px;border-radius:18px;border:1px solid rgba(251,191,36,.5);box-shadow:0 12px 30px rgba(0,0,0,.4)}
+textarea.code{width:100%;min-height:170px;margin-top:6px;padding:8px;font:12px/1.4 Consolas,monospace;border:1px solid #94a3b8;border-radius:8px;background:#0f172a;color:#a7f3d0}
+input.hh{width:90px;display:inline-block}
+.embed iframe{background:#fff;border:1px solid var(--bd);box-shadow:var(--shadow)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<footer><div id="upd"></div><div><a id="adm">Admin</a></div></footer>
+<div id="bar" class="hide">
+  <span id="sts"></span>
+  <button id="newbox">+ New Box</button>
+  <button id="thm">🎨 Theme</button>
+  <button id="bgbtn">🖼️ BG</button>
+  <button id="gh">GitHub</button>
+  <button id="sv">Save Now</button>
+  <button id="bk">Backup</button>
+  <button id="rt">Restore</button>
+  <button id="rb">♻️ Boxes</button>
+  <button id="pw">🔑 Password</button>
+  <button id="ex">Exit</button>
+</div>
+<div id="md" class="hide"></div>
+<input type="file" id="file" accept="image/*" hidden>
+<input type="file" id="rf" accept=".json" hidden>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const url=u=>/^(https?:|mailto:|tel:)/i.test(u)?u:'https://'+u;
+const today=()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+d.getFullYear()};
+function pd(s){const m=String(s).match(/(\d{1,4})[-\/.](\d{1,2})[-\/.](\d{1,4})/);if(!m)return null;const a=m[1],b=m[2],c=m[3];return a.length==4?new Date(a,b-1,c):new Date(c.length==2?'20'+c:c,b-1,a)}
+
+const BASE_M=[
+  ['notices','📢 Notices','tdx'],['news','📰 News','tdxi'],['events','🎉 Events','tdx'],
+  ['holidays','🏖️ Holidays','td'],['exams','📝 Exam Schedule','tdx'],['timetable','🕒 Time Table','tx'],
+  ['homework','📚 Homework','tdx'],['syllabus','📖 Syllabus','txu'],['circulars','📄 Circulars','tdu'],
+  ['downloads','⬇️ Downloads / Forms','txu'],['results','🏆 Results','txu'],['toppers','🥇 Toppers','txi'],
+  ['achievements','🎖️ Achievements','tdxi'],['staff','👩‍🏫 Staff','txi'],['facilities','🏫 Facilities','txi'],
+  ['gallery','🖼️ Gallery','ti'],['videos','🎬 Videos','tu'],['links','🔗 Important Links','tu'],
+  ['admissions','🎓 Admissions','tx'],['fees','💰 Fee Structure','tx'],['transport','🚌 Transport','tx'],
+  ['meals','🍛 Meal Menu','tx'],['clubs','🎭 Clubs','tx'],['sports','⚽ Sports','tdx'],
+  ['scholarships','🎁 Scholarships','txu'],['alumni','🎓 Alumni','txi'],['testimonials','💬 Testimonials','tx'],
+  ['faq','❓ FAQs','tx'],['library','📕 Library','tx'],['labs','🔬 Labs','tx'],
+  ['rules','📜 Rules','tx'],['birthdays','🎂 Birthdays','td'],['meetings','👪 Parent Meetings','tdx'],
+  ['health','🩺 Health & Safety','tx'],['careers','💼 Careers','tdxu'],['apps','🧩 HTML Apps','thx']
+];
+
+const THEMES=[
+  {id:'official',name:'Official Navy',grad:'linear-gradient(135deg,#09192f,#1e3a8a,#d97706)'},
+  {id:'saffron',name:'India Tricolor',grad:'linear-gradient(135deg,#c2410c,#ea580c,#15803d)'},
+  {id:'emerald',name:'Emerald Gold',grad:'linear-gradient(135deg,#064e3b,#059669,#d97706)'},
+  {id:'royal',name:'Royal 3D',grad:'linear-gradient(135deg,#312e81,#6d28d9,#db2777)'},
+  {id:'ocean',name:'Ocean Wave',grad:'linear-gradient(135deg,#0c4a6e,#0284c7,#0d9488)'},
+  {id:'maroon',name:'Classic Maroon',grad:'linear-gradient(135deg,#7f1d1d,#b91c1c,#d97706)'}
+];
+
+function norm(o){
+  const s=Object.assign({
+    badge:'GOVERNMENT OF ANDHRA PRADESH • OFFICIAL PORTAL',
+    name:'AP Model School & Jr. College',
+    tagline:'Excellence in Education • Discipline • Innovation',
+    color:'#0f294a',theme:'official',
+    about:'Welcome to our Official Model School Portal. Click Admin below to update notices, photos, events, and school records.',
+    address:'',phone:'',email:'',map:'',logo:'',rightLogo:'',bgImage:''
+  },o&&o.site);
+  const custom=(o&&Array.isArray(o.custom))?o.custom:[];
+  return{hidden:(o&&Array.isArray(o.hidden))?o.hidden:[],site:s,m:(o&&o.m)||{notices:[{t:'Welcome to Official Portal',d:today(),x:'All academic updates, notices, and digital resources are available in the 3D modules below.'}]},custom:custom,updated:(o&&o.updated)||''};
+}
+
+let LOADED=true,C=norm(null),edit=false,GH=null,tg=null,activeBox=null;
+const PEND='sch-pending',DRAFT='sch-draft';
+const st=t=>{$('sts').textContent=t};
+const embed=o=>o.h?'<div class="embed"><iframe title="app" style="height:'+(+o.hh||500)+'px" sandbox="allow-scripts allow-forms allow-popups allow-modals allow-downloads" srcdoc="'+esc(o.h)+'"></iframe></div>':'';
+const F=(p,v,c)=>'<span class="ed '+(c||'')+'" data-p="'+p+'"'+(edit?' contenteditable="true"':'')+'>'+esc(v)+'</span>';
+
+function allModules(){return BASE_M.concat(C.custom||[])}
+function splitEmojiTitle(label){
+  const parts=label.trim().split(/\s+/);
+  const ico=parts.shift()||'📁';
+  return{ico,title:parts.join(' ')||label};
+}
+
+function applyVisuals(){
+  const s=C.site;
+  document.documentElement.style.setProperty('--c',s.color||'#0f294a');
+  if(s.theme)document.body.setAttribute('data-theme',s.theme);
+  else document.body.removeAttribute('data-theme');
+  if(s.bgImage){
+    document.body.classList.add('has-bg');
+    document.body.style.backgroundImage='linear-gradient(rgba(9,14,26,.36),rgba(9,14,26,.46)),url("'+s.bgImage.replace(/"/g,'\\"')+'")';
+  }else{
+    document.body.classList.remove('has-bg');
+    document.body.style.backgroundImage='';
+  }
+}
+
+function item(id,fl,o,i){
+  const p='m.'+id+'.'+i+'.',has=k=>fl.includes(k),sh=k=>has(k)&&(edit||o[k]);
+  return '<div class="item">'+(has('i')?'<div class="ph">'+(o.i?'<img loading="lazy" alt="" src="'+esc(o.i)+'">':'')+(edit?'<button class="sm" data-img="'+id+'.'+i+'">📷 Photo</button>':'')+'</div>':'')+
+  '<div class="bd">'+(sh('t')?'<b>'+F(p+'t',o.t)+'</b>':'')+(sh('d')?'<span class="chip">'+F(p+'d',o.d)+'</span>':'')+
+  (sh('x')?'<div class="x">'+F(p+'x',o.x,'blk')+'</div>':'')+
+  (has('h')?(edit?'<div>🧩 HTML/CSS/JS code (public ki code kanipinchadu, result matrame):<textarea class="code" data-p="'+p+'h" placeholder="Ikkada HTML code paste cheyandi">'+esc(o.h)+'</textarea>Height (px): <input class="hh" type="number" data-p="'+p+'hh" value="'+esc(o.hh||500)+'"></div>'+embed(o):embed(o)):'')+
+  (has('u')?(edit?'<div>🔗 '+F(p+'u',o.u)+'</div>':(o.u?'<a class="btn" target="_blank" rel="noopener" href="'+esc(url(o.u))+'">Open ↗</a>':'')):'')+'</div>'+
+  (edit?'<button class="del" data-del="'+id+'.'+i+'">✕</button>':'')+'</div>';
+}
+
+function getAllBoxes(all){
+  const boxes=[{id:'about',ico:'🏛️',title:'About School',sub:'Institution profile & vision',countText:'Official',isCustom:false}];
+  allModules().forEach(m=>{
+    const et=splitEmojiTitle(m[1]);
+    const cnt=(C.m[m[0]]||[]).length;
+    const isCustom=!(BASE_M.some(b=>b[0]===m[0]));
+    boxes.push({id:m[0],ico:et.ico,title:et.title,sub:'Open '+et.title.toLowerCase()+' records',countText:cnt+' '+(cnt===1?'item':'items'),isCustom});
+  });
+  boxes.push({id:'tools',ico:'🧮',title:'Student Tools',sub:'Percentage, attendance & age',countText:'3 Tools',isCustom:false});
+  boxes.push({id:'contact',ico:'📍',title:'Contact & Map',sub:'Address, phone, email & map',countText:'Info',isCustom:false});
+  return all?boxes:boxes.filter(b=>!(C.hidden||[]).includes(b.id));
+}
+
+function renderOpenedBox(id){
+  const s=C.site;
+  if(id==='about'){
+    return '<div class="open-view"><div class="open-top"><h2>🏛️ About School</h2><button class="back" data-open="">← All Boxes</button></div>'+
+           '<div class="x">'+F('site.about',s.about,'blk')+'</div></div>';
+  }
+  if(id==='tools'){
+    return '<div class="open-view"><div class="open-top"><h2>🧮 Student Tools</h2><button class="back" data-open="">← All Boxes</button></div>'+
+           '<div class="tg"><div><b>% and Grade</b><input id="a1" type="number" placeholder="Marks obtained"><input id="a2" type="number" placeholder="Total marks"><p id="ao"></p></div>'+
+           '<div><b>Attendance</b><input id="b1" type="number" placeholder="Days present"><input id="b2" type="number" placeholder="Total working days"><p id="bo"></p></div>'+
+           '<div><b>Age Calculator</b><input id="c1" type="date"><p id="co"></p></div></div></div>';
+  }
+  if(id==='contact'){
+    const ph=(s.phone||'').replace(/[^\d+]/g,'');
+    return '<div class="open-view"><div class="open-top"><h2>📍 Contact & Map</h2><button class="back" data-open="">← All Boxes</button></div>'+
+           '<p>'+F('site.address',s.address)+'</p><p>📞 '+F('site.phone',s.phone)+'</p><p>✉️ '+F('site.email',s.email)+'</p>'+
+           (edit?'<p>🗺️ Map search text: '+F('site.map',s.map)+'</p>':'')+
+           (!edit&&ph?'<a class="btn" href="tel:'+ph+'">Call</a> <a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+ph.replace(/\D/g,'')+'">WhatsApp</a> ':'')+
+           (!edit&&s.email?'<a class="btn" href="mailto:'+esc(s.email)+'">Email</a>':'')+
+           (s.map?'<iframe title="map" loading="lazy" src="https://maps.google.com/maps?q='+encodeURIComponent(s.map)+'&output=embed"></iframe>':'')+'</div>';
+  }
+  const m=allModules().find(x=>x[0]===id);
+  if(!m)return '';
+  const a=C.m[m[0]]||[];
+  return '<div class="open-view'+(m[2].includes('i')?' gi':'')+'"><div class="open-top"><h2>'+esc(m[1])+'</h2><button class="back" data-open="">← All Boxes</button></div>'+
+         '<div class="list">'+(a.map((o,i)=>item(m[0],m[2],o,i)).join('')||(edit?'':'<p class="x">No records uploaded yet.</p>'))+'</div>'+
+         (edit?'<button class="add" data-add="'+m[0]+'">+ Add Record</button>':'')+'</div>';
+}
+
+function render(){
+  const s=C.site,n=C.m.notices||[],now=new Date();now.setHours(0,0,0,0);
+  applyVisuals();
+  document.title=s.name;
+  let ev=null;(C.m.events||[]).forEach(e=>{const d=pd(e.d);if(d&&d>=now&&(!ev||d<ev.d))ev={d:d,t:e.t}});
+  const bd=(C.m.birthdays||[]).filter(b=>{const d=pd(b.d);return d&&d.getDate()==now.getDate()&&d.getMonth()==now.getMonth()}).map(b=>b.t);
+  const boxes=getAllBoxes();
+
+  $('app').innerHTML=
+  (n.length?'<div class="tick"><span>'+n.slice(0,6).map(x=>'📢 '+esc(x.t)).join(' &nbsp;●&nbsp; ')+'</span></div>':'')+
+  '<div class="hero"><div class="hero-inner">'+
+    '<div class="hero-side left">'+
+      (s.logo||edit?'<div class="photo-frame">'+(s.logo?'<img alt="Left Emblem" src="'+esc(s.logo)+'">':'<div class="photo-placeholder">🏛️</div>')+'</div>':'')+
+      (edit?'<button class="sm" data-logo="left">📷 Left Photo</button>':'')+
+    '</div>'+
+    '<div class="hero-mid">'+
+      '<div class="gov-badge">'+F('site.badge',s.badge)+'</div>'+
+      '<h1>'+F('site.name',s.name)+'</h1>'+
+      '<p>'+F('site.tagline',s.tagline)+'</p>'+
+    '</div>'+
+    '<div class="hero-side right">'+
+      (s.rightLogo||edit?'<div class="photo-frame">'+(s.rightLogo?'<img alt="Right Photo" src="'+esc(s.rightLogo)+'">':'<div class="photo-placeholder">🎓</div>')+'</div>':'')+
+      (edit?'<button class="sm" data-logo="right">📷 Right Photo</button>':'')+
+    '</div>'+
+  '</div></div>'+
+  '<div class="st"><div class="tb"><input id="q" placeholder="🔍 Search boxes & records..."><button id="dk">🌙</button><button id="pr">🖨️</button><button id="sh">Share</button></div><nav>'+
+  '<button class="nv '+(activeBox===null?'active':'')+'" data-open="">🧊 All Modules</button>'+
+  boxes.map(b=>'<button class="nv '+(activeBox===b.id?'active':'')+'" data-open="'+b.id+'">'+b.ico+' '+esc(b.title)+'</button>').join('')+'</nav></div><main>'+
+  (ev?'<div class="ban">⏳ Upcoming Event: <b>'+esc(ev.t)+'</b> — '+Math.round((ev.d-now)/864e5)+' days remaining</div>':'')+
+  (bd.length?'<div class="ban">🎂 Today\'s Birthdays: <b>'+esc(bd.join(', '))+'</b></div>':'')+
+  (activeBox ? renderOpenedBox(activeBox) :
+    '<div class="box-grid">'+boxes.map((b,idx)=>'<div class="box3d" data-open="'+b.id+'" style="animation-delay:'+(idx*0.02)+'s">'+
+    (edit?'<button class="bdel" data-delbox="'+b.id+'" title="Delete Custom Box">✕</button>':'')+
+    '<div class="ico">'+b.ico+'</div><div class="btitle">'+esc(b.title)+'</div>'+
+    '<div class="bsub">'+esc(b.sub)+'</div><span class="bcount">'+esc(b.countText)+'</span></div>').join('')+'</div>')+
+  '</main>';
+  $('upd').textContent=C.updated?'Last updated: '+new Date(C.updated).toLocaleString('en-IN'):'';
+}
+
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='q'){
+    const q=t.value.trim().toLowerCase();
+    if(!activeBox){
+      document.querySelectorAll('.box3d').forEach(box=>{
+        const id=box.dataset.open;
+        const listText=(C.m[id]||[]).map(x=>[x.t,x.d,x.x,x.u].join(' ')).join(' ').toLowerCase();
+        const ok=!q||box.textContent.toLowerCase().includes(q)||listText.includes(q);
+        box.classList.toggle('hide',!ok);
+      });
+    }else{
+      document.querySelectorAll('.open-view .item').forEach(it=>{
+        const ok=!q||it.textContent.toLowerCase().includes(q);
+        it.classList.toggle('hide',!ok);
+      });
+    }
+  }
+  if('a1a2'.includes(t.id)&&t.id){const g=+$('a1').value,m=+$('a2').value;if(m>0){const p=g*100/m;$('ao').textContent=p.toFixed(1)+'%  Grade '+(p>=91?'A1':p>=81?'A2':p>=71?'B1':p>=61?'B2':p>=51?'C1':p>=41?'C2':p>=35?'D1':'D2')}}
+  if(t.id==='b1'||t.id==='b2'){const p=+$('b1').value,m=+$('b2').value;if(m>0){const x=p*100/m,n=Math.ceil(3*m-4*p);$('bo').textContent=x.toFixed(1)+'%'+(x<75?'  75% ki inka '+n+' days continuous ga ravali':'  ✔ 75% above')}}
+  if(t.id==='c1'&&t.value){const b=new Date(t.value),n=new Date();let y=n.getFullYear()-b.getFullYear(),mo=n.getMonth()-b.getMonth(),d=n.getDate()-b.getDate();if(d<0){mo--;d+=new Date(n.getFullYear(),n.getMonth(),0).getDate()}if(mo<0){y--;mo+=12}$('co').textContent=y+' years, '+mo+' months, '+d+' days'}
+  const el=t.closest&&t.closest('[data-p]');
+  if(el&&edit){setPath(el.dataset.p,typeof el.value==='string'?el.value:el.innerText.replace(/\u00a0/g,' ').replace(/\n+$/,''));changed()}
+});
+
+if(localStorage.getItem('sch-dark'))document.body.classList.add('dark');
+
+document.addEventListener('click',e=>{
+  const t=e.target,d=t.dataset||{};
+  if(t.id==='dk'){document.body.classList.toggle('dark');localStorage.setItem('sch-dark',document.body.classList.contains('dark')?'1':'')}
+  if(t.id==='pr')print();
+  if(t.id==='sh'){if(navigator.share)navigator.share({title:C.site.name,url:location.href}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(location.href);alert('Website link copied!')}}
+  if(edit && d.delbox){
+    e.stopPropagation();
+    if(confirm('Ee box ni delete cheyala? (♻️ Boxes button tho malli techukovachu)')){
+      if((C.custom||[]).some(x=>x[0]===d.delbox)){C.custom=C.custom.filter(x=>x[0]!==d.delbox);delete C.m[d.delbox]}else{C.hidden=C.hidden||[];if(!C.hidden.includes(d.delbox))C.hidden.push(d.delbox)}
+      if(activeBox===d.delbox)activeBox=null;
+      changed();render();
+    }
+    return;
+  }
+  const op=t.closest&&t.closest('[data-open]');
+  if(op){activeBox=op.dataset.open||null;render();return}
+  if(!edit)return;
+  if(d.del){if(!confirm('Delete cheyala?'))return;const[a,b]=d.del.split('.');C.m[a].splice(+b,1);changed();render()}
+  if(d.add){const m=allModules().find(x=>x[0]===d.add);const o={t:'',d:m[2].includes('d')?today():'',x:'',u:'',i:''};C.m[d.add]=C.m[d.add]||[];C.m[d.add][m[2].includes('d')?'unshift':'push'](o);changed();render()}
+  if(d.img){const a=d.img.split('.');tg={id:a[0],i:+a[1]};$('file').click()}
+  if(d.logo){tg='logo_'+d.logo;$('file').click()}
+});
+
+document.addEventListener('keydown',e=>{const el=e.target.closest&&e.target.closest('[data-p]');if(edit&&el&&e.key==='Enter'&&!el.classList.contains('blk'))e.preventDefault()});
+document.addEventListener('paste',e=>{if(!edit||!(e.target.closest&&e.target.closest('[data-p]')))return;e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain'))});
+function setPath(p,v){const k=p.split('.');let o=C;for(let i=0;i<k.length-1;i++)o=o[k[i]];o[k[k.length-1]]=v}
+function changed(){try{localStorage.setItem(DRAFT,JSON.stringify(C))}catch(e){}sched()}
+
+// ---------- Reliable GitHub Auto-Save & Live Sync (No 403) ----------
+const U=p=>'https://api.github.com/repos/'+GH.repo+'/contents/'+p;
+const H=a=>({Authorization:'token '+GH.token,Accept:a||'application/vnd.github+json'});
+const b64u=s=>{const b=new TextEncoder().encode(s);let r='';for(let i=0;i<b.length;i+=8192)r+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(r)};
+let timer=null,q=Promise.resolve();
+
+function cleanRepo(raw){
+  return String(raw||'').trim()
+    .replace(/^https?:\/\/(www\.)?github\.com\//i,'')
+    .replace(/\.git$/i,'')
+    .replace(/^\/+|\/+$/g,'');
+}
+
+function sched(){
+  try{localStorage.setItem(PEND,'1')}catch(e){}
+  if(!GH){st('Ee device lo save ayyindi. Andariki kanipinchali ante GitHub connect cheyandi');return}
+  st('Changes detected — auto saving in 2s...');
+  clearTimeout(timer);timer=setTimeout(push,2000);
+}
+
+function push(){
+  clearTimeout(timer);if(!GH)return Promise.resolve();
+  q=q.then(async()=>{try{
+    if(!LOADED)throw new Error('Data load kaaledu, save aapesam (mee data safe ga undi)');
+    st('GitHub ki save avtundi...');C.updated=new Date().toISOString();
+    const r1=await fetch(U('content.json')+'?ref='+encodeURIComponent(GH.branch)+'&t='+Date.now(),{headers:H(),cache:'no-store'});
+    if(!r1.ok && r1.status!==404){
+      throw new Error(r1.status===403?'403 Permission Denied (Token ki Contents: Read & Write ivvandi)':'Read error '+r1.status);
+    }
+    const body={message:'Update '+new Date().toLocaleString('en-IN'),content:b64u(JSON.stringify(C)),branch:GH.branch};
+    if(r1.ok){const j1=await r1.json();if(j1.sha)body.sha=j1.sha;}
+    const r2=await fetch(U('content.json'),{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},H()),body:JSON.stringify(body)});
+    if(!r2.ok){
+      const errTxt=await r2.text();
+      if(r2.status===403)throw new Error('403 Forbidden: Token lo Contents Read & Write permission ledu leda file size ekkuva ayyindi');
+      if(r2.status===401)throw new Error('401 Invalid Token');
+      throw new Error('Save error '+r2.status);
+    }
+    localStorage.removeItem(PEND);
+    $('upd').textContent='Last updated: '+new Date(C.updated).toLocaleString('en-IN');
+    st('Saved ✔ 30 sec lo anni phones lo live avtundi');
+  }catch(e){try{localStorage.setItem(PEND,'1')}catch(x){}st('❌ '+e.message)}});
+  return q;
+}
+
+async function pull(){
+  if(!GH)return;
+  if(localStorage.getItem(PEND)){try{const d=JSON.parse(localStorage.getItem(DRAFT));if(d){C=norm(d);LOADED=true}}catch(e){}if(LOADED)await push();return}
+  LOADED=false;
+  try{
+    const r=await fetch(U('content.json')+'?ref='+encodeURIComponent(GH.branch)+'&t='+Date.now(),{headers:H('application/vnd.github.raw+json'),cache:'no-store'});
+    if(r.ok){C=norm(await r.json());LOADED=true}else if(r.status===404)LOADED=true;
+  }catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&edit&&GH&&localStorage.getItem(PEND))push()});
+
+function rz(f,mx,qual){return new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',qual||.78))};im.onerror=()=>rej(new Error('Photo open kaledu'));im.src=u})}
+
+// Direct Base64 embedding inside content.json -> Zero 403 upload errors & works immediately on all phones!
+$('file').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  const isBg=tg==='bg',isLeft=tg==='logo_left',isRight=tg==='logo_right';
+  const maxDim=isBg?1100:(isLeft||isRight?260:720);
+  const qual=isBg?0.72:0.78;
+  try{
+    st('Photo optimize & save avtundi...');
+    const du=await rz(f,maxDim,qual);
+    if(isBg)C.site.bgImage=du;
+    else if(isLeft)C.site.logo=du;
+    else if(isRight)C.site.rightLogo=du;
+    else C.m[tg.id][tg.i].i=du;
+    changed();render();
+  }catch(x){st('Photo error: '+x.message)}
+};
+
+// ---------- Admin Modals ----------
+const enc=new TextEncoder(),ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),bb=u=>btoa(String.fromCharCode(...u));
+async function key(p,s){const b=await crypto.subtle.importKey('raw',enc.encode(p),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:s,iterations:400000,hash:'SHA-256'},b,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function lock(o,p){const s=crypto.getRandomValues(new Uint8Array(16)),i=crypto.getRandomValues(new Uint8Array(12));const c=await crypto.subtle.encrypt({name:'AES-GCM',iv:i},await key(p,s),enc.encode(JSON.stringify(o)));return JSON.stringify([bb(s),bb(i),bb(new Uint8Array(c))])}
+async function unlock(t,p){const a=JSON.parse(t).map(ub);return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:a[1]},await key(p,a[0]),a[2])))}
+const modal=h=>{$('md').classList.remove('hide');$('md').innerHTML='<div class="mb">'+h+'</div>'};
+const closeM=()=>$('md').classList.add('hide');
+
+$('newbox').onclick=()=>{
+  modal('<b>➕ Create New 3D Box / Tool</b>'+
+    '<input id="nb_ico" placeholder="Emoji Icon (e.g. 📌, 🧾, 🌍)" value="📌">'+
+    '<input id="nb_name" placeholder="Box Name (e.g. Study Material)">'+
+    '<p>Ee box lopala em fields undali?</p>'+
+    '<div class="chk-grid">'+
+      '<label><input type="checkbox" id="f_t" checked> Title</label>'+
+      '<label><input type="checkbox" id="f_d" checked> Date</label>'+
+      '<label><input type="checkbox" id="f_x" checked> Description</label>'+
+      '<label><input type="checkbox" id="f_u" checked> Link URL</label>'+
+      '<label><input type="checkbox" id="f_i"> Photo</label>'+'<label><input type="checkbox" id="f_h"> 🧩 HTML Code</label>'+
+    '</div>'+
+    '<div class="row"><button id="nb_ok">Create Box</button><button id="nb_no" class="g">Cancel</button></div>'+
+    '<p id="er" style="color:#b00020"></p>');
+  $('nb_no').onclick=closeM;
+  $('nb_ok').onclick=()=>{
+    const ico=($('nb_ico').value||'📌').trim();
+    const nm=($('nb_name').value||'').trim();
+    if(!nm){$('er').textContent='Box peru rayandi';return}
+    let fl='';
+    if($('f_t').checked)fl+='t';
+    if($('f_d').checked)fl+='d';
+    if($('f_x').checked)fl+='x';
+    if($('f_u').checked)fl+='u';
+    if($('f_i').checked)fl+='i';
+    if($('f_h').checked)fl+='h';
+    if(!fl)fl='tx';
+    const cid='c_'+Date.now();
+    C.custom=C.custom||[];
+    C.custom.push([cid,ico+' '+nm,fl]);
+    C.m[cid]=[];
+    activeBox=cid;
+    changed();closeM();render();
+  };
+};
+
+$('rb').onclick=()=>{
+  const hb=getAllBoxes(true).filter(b=>(C.hidden||[]).includes(b.id));
+  modal('<b>♻️ Deleted boxes</b>'+(hb.length?'<div class="row">'+hb.map(b=>'<button data-rest="'+b.id+'">'+b.ico+' '+esc(b.title)+' ↩</button>').join('')+'</div>':'<p>Deleted boxes emi levu.</p>')+'<div class="row"><button id="rb_no" class="g">Close</button></div>');
+  $('rb_no').onclick=closeM;
+  document.querySelectorAll('[data-rest]').forEach(x=>x.onclick=()=>{C.hidden=C.hidden.filter(y=>y!==x.dataset.rest);changed();closeM();render()});
+};
+$('thm').onclick=()=>{
+  modal('<b>🎨 Official & 3D Animated Themes</b>'+
+    '<div class="theme-swatches">'+
+      THEMES.map(t=>'<div class="swatch '+(C.site.theme===t.id?'act':'')+'" data-th="'+t.id+'" style="background:'+t.grad+'">'+t.name+'</div>').join('')+
+    '</div>'+
+    '<p>Custom Accent Color:</p>'+
+    '<input type="color" id="custCol" value="'+esc(C.site.color)+'" style="height:40px;padding:2px">'+
+    '<div class="row"><button id="th_done">Done</button></div>');
+  document.querySelectorAll('.swatch').forEach(sw=>{
+    sw.onclick=()=>{
+      C.site.theme=sw.dataset.th;
+      changed();render();
+      document.querySelectorAll('.swatch').forEach(x=>x.classList.toggle('act',x===sw));
+    };
+  });
+  $('custCol').oninput=e=>{C.site.color=e.target.value;changed();render()};
+  $('th_done').onclick=closeM;
+};
+
+$('bgbtn').onclick=()=>{
+  modal('<b>🖼️ Website Background & Transparent Glass</b>'+
+    '<p>Image upload cheste website mottam background lo aa photo kanipisthundi &amp; boxes transparent glass la marutayi.</p>'+
+    '<div class="row">'+
+      '<button id="bg_up">📷 Upload Background Image</button>'+
+      (C.site.bgImage?'<button id="bg_clr" class="g">Remove BG</button>':'')+
+      '<button id="bg_no" class="g">Close</button>'+
+    '</div>');
+  $('bg_no').onclick=closeM;
+  $('bg_up').onclick=()=>{closeM();tg='bg';$('file').click()};
+  if($('bg_clr'))$('bg_clr').onclick=()=>{C.site.bgImage='';changed();closeM();render()};
+};
+
+let PW='';const TK='sch-tk';
+const PSALT="pZfvjyk0DwX+f5kuEyLEjQ==",PHASH="YBnmPudMz4kjBitZd16TdoZY472FPtHHiNM8p/6FfrU=";
+async function hp(p,s){const b=await crypto.subtle.importKey('raw',enc.encode(p),'PBKDF2',false,['deriveBits']);return bb(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:s,iterations:400000,hash:'SHA-256'},b,256)))}
+let CS=PSALT,CH=PHASH;
+async function getCfg(){
+  const src=[];
+  if(location.hostname.endsWith('.github.io')){const u=location.hostname.split('.')[0],r=location.pathname.split('/')[1]||'';
+    src.push(['https://api.github.com/repos/'+u+'/'+r+'/contents/config.json?t='+Date.now(),{headers:{Accept:'application/vnd.github.raw+json'}}]);
+    ['main','master'].forEach(br=>src.push(['https://raw.githubusercontent.com/'+u+'/'+r+'/'+br+'/config.json?t='+Date.now(),{}]))}
+  src.push(['config.json?t='+Date.now(),{}]);
+  for(const x of src){try{const r=await fetch(x[0],Object.assign({cache:'no-store'},x[1]));if(!r.ok)continue;const t=await r.text();let j=JSON.parse(t);if(Array.isArray(j))j={tk:t};return j}catch(e){}}
+  return null;
+}
+$('adm').onclick=()=>{
+  modal('<b>🔐 Admin Login</b><input id="p1" type="password" placeholder="Password"><div class="row"><button id="ok">Login</button><button id="no" class="g">Cancel</button></div><p><a id="fg">Password marchipoyara?</a></p><p id="er" style="color:#b00020"></p>');
+  $('no').onclick=closeM;
+  $('fg').onclick=()=>alert('Password marchipothe: GitHub repo lo config.json file ni delete cheyandi (repo owner ki matrame saadhyam). Appudu asalu password malli vastundi, token okkasari malli ivvali. Naaku cheppite kotta password set chesi istanu.');
+  const go=async()=>{
+    const p=$('p1').value;$('er').textContent='Checking...';
+    const cfg=await getCfg();
+    CS=cfg&&cfg.s?cfg.s:PSALT;CH=cfg&&cfg.h?cfg.h:PHASH;
+    if(await hp(p,ub(CS))!==CH){$('er').textContent='Password tappu';return}
+    PW=p;GH=null;
+    const t=localStorage.getItem(TK);
+    if(t){try{GH=await unlock(t,p)}catch(e){}}
+    if(!GH&&cfg&&cfg.tk){try{GH=await unlock(cfg.tk,p)}catch(e){}}
+    if(GH){try{localStorage.setItem(TK,await lock(GH,p))}catch(e){}}
+    closeM();await enter();if(!GH&&edit)ghSetup();
+  };
+  $('ok').onclick=go;$('p1').onkeydown=e=>{if(e.key==='Enter')go()};
+};
+async function saveCfg(){
+  const body={message:'Update config',content:b64u(JSON.stringify({v:2,s:CS,h:CH,tk:await lock(GH,PW)})),branch:GH.branch};
+  const r1=await fetch(U('config.json')+'?ref='+encodeURIComponent(GH.branch)+'&t='+Date.now(),{headers:H(),cache:'no-store'});
+  if(r1.ok){const j=await r1.json();if(j.sha)body.sha=j.sha}
+  const r2=await fetch(U('config.json'),{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},H()),body:JSON.stringify(body)});
+  if(!r2.ok)throw new Error('Config save error '+r2.status);
+}
+$('pw').onclick=()=>{
+  if(!GH){alert('Password anni devices lo marali ante mundu GitHub connect cheyandi');ghSetup();return}
+  modal('<b>🔑 Password marchandi</b><input id="o1" type="password" placeholder="Ippudu unna password"><input id="n1" type="password" placeholder="Kotta password (6+ letters)"><input id="n2" type="password" placeholder="Kotta password malli"><div class="row"><button id="ok">Change</button><button id="no" class="g">Cancel</button></div><p id="er" style="color:#b00020"></p>');
+  $('no').onclick=closeM;
+  $('ok').onclick=async()=>{
+    if(await hp($('o1').value,ub(CS))!==CH){$('er').textContent='Ippudu unna password tappu';return}
+    const p=$('n1').value;
+    if(p.length<6){$('er').textContent='Kanisam 6 letters';return}
+    if(p!==$('n2').value){$('er').textContent='Rendu password lu okate kaavu';return}
+    const oS=CS,oH=CH,oP=PW;
+    try{
+      $('er').textContent='Save avtundi...';
+      const sl=crypto.getRandomValues(new Uint8Array(16));
+      CS=bb(sl);CH=await hp(p,sl);PW=p;
+      await saveCfg();
+      localStorage.setItem(TK,await lock(GH,p));
+      closeM();st('Password marindi ✔ ippudu anni devices lo kotta password tho login avvali');
+    }catch(e){CS=oS;CH=oH;PW=oP;$('er').textContent=e.message}
+  };
+};
+
+function ghSetup(){
+  let g='';if(location.hostname.endsWith('.github.io'))g=location.hostname.split('.')[0]+'/'+(location.pathname.split('/')[1]||'');
+  const c=GH||{repo:g,branch:'main',token:''};
+  modal('<b>GitHub Live Auto-Save Connect</b>'+
+    '<input id="r1" placeholder="username/repo-name (or full GitHub URL)" value="'+esc(c.repo)+'">'+
+    '<input id="r2" placeholder="Branch (main)" value="'+esc(c.branch)+'">'+
+    '<input id="r3" type="password" placeholder="GitHub Token (ghp_... or github_pat_...)" value="'+esc(c.token)+'">'+
+    '<p><b>Important:</b> Token lo <b>Contents: Read and write</b> (or Classic <b>repo</b>) permission undali.</p>'+
+    '<div class="row"><button id="ok">Connect &amp; Sync</button><button id="no" class="g">Cancel</button></div>'+
+    '<p id="er" style="color:#b00020;font-weight:bold"></p>');
+  $('no').onclick=closeM;
+  $('ok').onclick=async()=>{
+    const repoClean=cleanRepo($('r1').value);
+    const branchClean=($('r2').value||'main').trim();
+    const tokenClean=($('r3').value||'').trim();
+    if(!repoClean.includes('/')||!tokenClean){$('er').textContent='Repo (username/repo) mariyu Token rendu ivvandi';return}
+    const n={repo:repoClean,branch:branchClean,token:tokenClean};
+    try{
+      $('er').textContent='GitHub connection check avtundi...';
+      const r=await fetch('https://api.github.com/repos/'+n.repo,{headers:{Authorization:'token '+n.token,Accept:'application/vnd.github+json'}});
+      if(r.status===401)throw new Error('401: Token invalid or expired');
+      if(r.status===404)throw new Error('404: Repo "'+n.repo+'" dorakaledu (Private repo ayithe token permission check cheyandi)');
+      if(!r.ok)throw new Error('GitHub error '+r.status);
+      const j=await r.json();
+      if(j.permissions && !j.permissions.push)throw new Error('403: Ee token ki Write permission ledu. Contents: Read & write select cheyandi');
+      GH=n;localStorage.setItem(TK,await lock(n,PW));$('er').textContent='Token ni safe ga save chestunnam...';await saveCfg();closeM();
+      if(localStorage.getItem(PEND))await push();
+      else{st('Latest data sync avtundi...');await pull();render();st('GitHub connected ✔ Anni marpulu live save avtayi')}
+    }catch(e){$('er').textContent=e.message}
+  };
+}
+
+async function enter(){
+  edit=true;document.body.classList.add('edit');$('bar').classList.remove('hide');
+  if(GH){st('Latest data testunnam...');await pull();if(!LOADED){alert('GitHub nundi data load kaaledu. Internet check chesi malli login avvandi. Mee data safe ga undi.');leave();return}}
+  else if(localStorage.getItem(PEND)){try{C=norm(JSON.parse(localStorage.getItem(DRAFT)))}catch(e){}}
+  render();
+  st(GH?'Edit Mode: Left/Right photos, Theme, BG, + New Box marchandi. Auto-save ON':'Edit Mode: Andari phones lo live kanipinchali ante GitHub button nokki connect cheyandi');
+}
+function leave(){edit=false;GH=null;PW='';document.body.classList.remove('edit');$('bar').classList.add('hide');render()}
+$('ex').onclick=()=>{clearTimeout(timer);if(GH&&localStorage.getItem(PEND))push().then(leave);else leave()};
+$('gh').onclick=ghSetup;
+$('sv').onclick=()=>{if(!GH)ghSetup();else push()};
+$('bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(C)],{type:'application/json'}));a.download='content.json';a.click()};
+$('rt').onclick=()=>$('rf').click();
+$('rf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{C=norm(JSON.parse(await f.text()));changed();render();st('Restore ayyindi')}catch(x){st('File tappu')}};
+window.onbeforeunload=e=>{if(edit&&localStorage.getItem(PEND)){e.preventDefault();e.returnValue=''}};
+
+// ---------- Live Load on Any Phone (Bypasses GitHub Pages Cache) ----------
+(async()=>{
+  let loaded=false;
+  if(location.hostname.endsWith('.github.io')){
+    const user=location.hostname.split('.')[0];
+    const repo=(location.pathname.split('/')[1]||'').trim();
+    if(user && repo){
+      for(const br of ['main','master']){
+        try{
+          const rawUrl='https://raw.githubusercontent.com/'+user+'/'+repo+'/'+br+'/content.json?t='+Date.now();
+          const r=await fetch(rawUrl,{cache:'no-store'});
+          if(r.ok){C=norm(await r.json());loaded=true;break;}
+        }catch(e){}
+      }
+    }
+  }
+  if(!loaded){
+    try{const r=await fetch('content.json?t='+Date.now(),{cache:'no-store'});if(r.ok)C=norm(await r.json())}catch(e){}
+  }
+  render();
+})();
+</script>
+</body>
+</html>
